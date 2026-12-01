@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Изменение операции{% endblock %}
+{% block content %}
+<h1>Изменить операцию</h1>
+<section class="panel">
+  <form method="post" class="form-grid">
+    {% include "_fields.html" %}
+    <label>Категория <select name="category_id">
+      <option value="">Определить автоматически</option>
+      {% for cat in categories %}<option value="{{ cat.id }}"{% if cat.id == row.category_id %} selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+    </select></label>
+    <div class="actions"><button>Сохранить</button><a href="/transactions">Отмена</a></div>
+  </form>
+</section>
+{% endblock %}

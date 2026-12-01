@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if register else 'Вход' }}{% endblock %}
+{% block content %}
+<section class="panel auth">
+  <h1>{{ 'Регистрация' if register else 'Вход' }}</h1>
+  <form method="post" class="stack">
+    <label>Email <input type="email" name="email" value="{{ email|default('') }}" maxlength="254" autocomplete="email" required></label>
+    <label>Пароль <input type="password" name="password" minlength="8" maxlength="128" autocomplete="{{ 'new-password' if register else 'current-password' }}" required></label>
+    {% if register %}<label>Начальный баланс, ₽ <input name="initial" inputmode="decimal" maxlength="24" value="{{ initial|default('0', true) }}"></label>{% endif %}
+    <button>{{ 'Создать аккаунт' if register else 'Войти' }}</button>
+  </form>
+  {% if register %}<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+  {% else %}<p>Впервые здесь? <a href="/register">Зарегистрироваться</a></p>{% endif %}
+</section>
+{% endblock %}

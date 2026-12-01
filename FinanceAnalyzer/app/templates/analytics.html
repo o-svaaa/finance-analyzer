@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Аналитика{% endblock %}
+{% block content %}
+<h1>Аналитика расходов</h1>
+<section class="panel">
+  <form class="form-grid period">
+    <label>Начало периода <input type="date" name="start" value="{{ start }}" required></label>
+    <label>Конец периода <input type="date" name="end" value="{{ end }}" required></label>
+    <button>Показать</button>
+  </form>
+</section>
+{% if not error %}
+<section class="panel">
+  <h2>Расходы по категориям</h2>
+  <p>Всего за период <strong>{{ total|money }} ₽</strong></p>
+  {% if rows %}
+  <div class="analysis-grid">
+    <div class="chart"><canvas id="expenses" aria-label="Круговая диаграмма расходов по категориям" role="img"></canvas></div>
+    <div class="table-wrap"><table>
+    <thead><tr><th>Категория</th><th class="amount">Расходы</th><th class="amount">Доля</th></tr></thead>
+    <tbody>{% for item in rows %}<tr>
+      <td>{{ item.category }}</td>
+      <td class="amount">{{ item.total|money }} ₽</td>
+      <td class="amount">{{ '%.1f'|format(item.total * 100 / total)|replace('.', ',') }} %</td>
+    </tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+  <script id="expense-data" type="application/json">{{ chart_data|tojson }}</script>
+  <script src="/static/chart.umd.js" defer></script>
+  <script src="/static/analytics.js" defer></script>
+  {% else %}<p class="muted">За выбранный период расходов нет.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

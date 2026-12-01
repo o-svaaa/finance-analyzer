@@ -1,0 +1,7 @@
+<label>Тип <select name="kind">
+  <option value="expense">Расход</option>
+  <option value="income"{% if row and row.kind == 'income' %} selected{% endif %}>Доход</option>
+</select></label>
+<label>Сумма, ₽ <input name="amount" inputmode="decimal" maxlength="24" value="{{ row.amount if row else '' }}" required></label>
+<label>Дата <input type="date" name="operation_date" value="{{ row.operation_date if row else today }}" required></label>
+<label>Описание <input name="description" maxlength="200" value="{{ row.description if row else '' }}" required></label>

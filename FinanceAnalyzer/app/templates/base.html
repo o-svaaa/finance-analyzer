@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Анализатор финансов</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="shell header">
+  <a class="brand" href="/">Анализатор финансов</a>
+  {% if user %}
+  <nav aria-label="Разделы">
+    {% for path, label in [('/', 'Обзор'), ('/transactions', 'Операции'), ('/analytics', 'Аналитика')] %}
+    <a href="{{ path }}"{% if request.url.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <form method="post" action="/logout"><button class="secondary">Выйти</button></form>
+  {% endif %}
+</div></header>
+<main class="shell">
+  {% if error %}<p role="alert" class="alert">{{ error }}</p>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

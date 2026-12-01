@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Операции{% endblock %}
+{% block content %}
+<h1>Операции</h1>
+<section class="panel" id="add">
+  <h2>Добавить операцию</h2>
+  <form method="post" class="form-grid">
+    {% include "_fields.html" %}
+    <button>Сохранить</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Журнал операций</h2>
+  {% set actions = true %}{% include "_rows.html" %}
+  {% if offset or has_next %}
+  <div class="actions">
+    {% if offset %}<a href="?offset={{ offset - 100 }}">Назад</a>{% endif %}
+    {% if has_next %}<a href="?offset={{ offset + 100 }}">Далее</a>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

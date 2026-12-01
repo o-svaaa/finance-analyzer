@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Обзор{% endblock %}
+{% block content %}
+<div class="heading"><div><h1>Обзор</h1><p class="muted">{{ user.email }}</p></div><a class="button" href="/transactions#add">Добавить операцию</a></div>
+<div class="summary">
+  <section class="panel"><h2>Текущий баланс</h2><strong>{{ balance|money }} ₽</strong></section>
+  <section class="panel"><h2>Расходы за месяц</h2><strong>{{ monthly|money }} ₽</strong></section>
+</div>
+<section class="panel"><h2>Последние операции</h2>{% include "_rows.html" %}</section>
+{% endblock %}
