@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Изменить цель' if goal.id else 'Новая цель' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Изменить цель' if goal.id else 'Новая цель' }}</h1>
+<section class="panel">
+  <form method="post" class="form-grid">
+    <label>Название <input name="title" value="{{ goal.title|default('') }}" maxlength="100" required></label>
+    <label>Целевая сумма, ₽ <input name="target" value="{{ goal.target|default('') }}" inputmode="decimal" maxlength="24" required></label>
+    <label>Срок <input type="date" name="deadline" value="{{ goal.deadline }}" required></label>
+    <div class="actions"><button>Сохранить цель</button><a href="/goals">Отмена</a></div>
+  </form>
+</section>
+{% endblock %}

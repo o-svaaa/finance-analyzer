@@ -47,6 +47,10 @@ th { color: var(--muted); }
 td { overflow-wrap: anywhere; }
 .amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .income { color: #196346; }
+.negative { color: #a43037; }
+progress { accent-color: var(--primary); width: min(320px, 100%); }
+.goal-actions { margin-top: 16px; align-items: end; }
+.goal-actions form { align-items: end; }
 @media (max-width: 630px) {
   .summary, .form-grid, .analysis-grid { grid-template-columns: 1fr; }
   .header nav { order: 2; margin: 0; width: 100%; }

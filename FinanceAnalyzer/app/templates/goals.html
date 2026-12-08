@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Цели{% endblock %}
+{% block content %}
+<div class="heading"><h1>Цели накоплений</h1><a class="button" href="/goals/new">Создать цель</a></div>
+{% for goal in rows %}
+<section class="panel">
+  <h2>{{ goal.title }}</h2>
+  <p class="muted">Срок до {{ goal.deadline.strftime('%d.%m.%Y') }}</p>
+  <p>Накоплено <strong>{{ goal.saved|money }} ₽</strong> из {{ goal.target|money }} ₽</p>
+  <label>Прогресс {{ (goal.saved * 100 / goal.target)|money }} %{% if goal.saved >= goal.target %} · Цель достигнута{% endif %}
+    <progress value="{{ [goal.saved, goal.target]|min }}" max="{{ goal.target }}"></progress>
+  </label>
+  <div class="actions goal-actions">
+    <form method="post" action="/goals/{{ goal.id }}/deposit" class="actions">
+      <label>Сумма пополнения, ₽ <input name="amount" inputmode="decimal" maxlength="24" required></label>
+      <button>Пополнить</button>
+    </form>
+    <a href="/goals/{{ goal.id }}/edit">Изменить</a>
+    <form method="post" action="/goals/{{ goal.id }}/delete" onsubmit="return confirm('Удалить эту цель?')">
+      <button class="danger">Удалить</button>
+    </form>
+  </div>
+</section>
+{% else %}
+<section class="panel"><p class="muted">Целей пока нет.</p></section>
+{% endfor %}
+{% endblock %}

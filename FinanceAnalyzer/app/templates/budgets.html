@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Бюджеты{% endblock %}
+{% block content %}
+<h1>Бюджеты</h1>
+<section class="panel">
+  <form action="/budgets" class="actions">
+    <label>Месяц <input type="month" name="month" value="{{ month }}" required></label>
+    <button>Показать бюджеты</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Установить или изменить лимит</h2>
+  <form action="/budgets" method="post" class="form-grid">
+    <label>Месяц лимита <input type="month" name="month" value="{{ month }}" required></label>
+    <label>Категория <select name="category_id" required>
+      {% for item in categories %}
+      <option value="{{ item.id }}"{% if item.id == category_id %} selected{% endif %}>{{ item.name }}</option>
+      {% endfor %}
+    </select></label>
+    <label>Лимит, ₽ <input name="amount" value="{{ amount|default('') }}" inputmode="decimal" maxlength="24" required></label>
+    <button>Сохранить лимит</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Лимиты за выбранный месяц</h2>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Категория</th><th class="amount">Потрачено</th><th class="amount">Лимит</th><th>Использовано</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.name }}</td><td class="amount">{{ row.spent|money }} ₽</td><td class="amount">{{ row.amount|money }} ₽</td>
+      <td>{{ (row.spent * 100 / row.amount)|money }} %</td>
+      <td{% if row.spent > row.amount %} class="negative"{% endif %}>
+        {{ 'Лимит превышен' if row.spent > row.amount else 'В пределах лимита' }}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">Лимиты за этот месяц пока не заданы.</p>{% endif %}
+</section>
+{% endblock %}

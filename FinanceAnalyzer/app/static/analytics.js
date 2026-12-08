@@ -22,3 +22,20 @@ new Chart(document.getElementById("expenses"), {
     }
   }
 });
+
+const timelineCanvas = document.getElementById("timeline");
+if (timelineCanvas) {
+  const timeline = JSON.parse(document.getElementById("timeline-data").textContent);
+  new Chart(timelineCanvas, {
+    type: "bar",
+    data: {
+      labels: timeline.map(item => item.label),
+      datasets: [{ label: "Расходы, ₽", data: timeline.map(item => item.amount), backgroundColor: "#265f50" }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true } },
+      plugins: { legend: { display: false } }
+    }
+  });
+}

@@ -11,7 +11,7 @@
   <a class="brand" href="/">Анализатор финансов</a>
   {% if user %}
   <nav aria-label="Разделы">
-    {% for path, label in [('/', 'Обзор'), ('/transactions', 'Операции'), ('/analytics', 'Аналитика')] %}
+    {% for path, label in [('/', 'Обзор'), ('/transactions', 'Операции'), ('/budgets', 'Бюджеты'), ('/goals', 'Цели'), ('/analytics', 'Аналитика'), ('/notifications', 'Уведомления')] %}
     <a href="{{ path }}"{% if request.url.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>

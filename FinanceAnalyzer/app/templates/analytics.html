@@ -3,9 +3,11 @@
 {% block content %}
 <h1>Аналитика расходов</h1>
 <section class="panel">
-  <form class="form-grid period">
+  <form class="form-grid">
     <label>Начало периода <input type="date" name="start" value="{{ start }}" required></label>
     <label>Конец периода <input type="date" name="end" value="{{ end }}" required></label>
+    <label>Начало периода для сравнения <input type="date" name="compare_start" value="{{ compare_start }}"></label>
+    <label>Конец периода для сравнения <input type="date" name="compare_end" value="{{ compare_end }}"></label>
     <button>Показать</button>
   </form>
 </section>
@@ -30,5 +32,23 @@
   <script src="/static/analytics.js" defer></script>
   {% else %}<p class="muted">За выбранный период расходов нет.</p>{% endif %}
 </section>
+{% if comparison_total is not none %}
+<section class="panel">
+  <h2>Сравнение периодов</h2>
+  <p>Расходы за период сравнения <strong>{{ comparison_total|money }} ₽</strong></p>
+  <p>Разница <strong>{{ '+' if change > 0 else '' }}{{ change|money }} ₽</strong>
+    {% if change_percent is not none %}({{ '+' if change_percent > 0 else '' }}{{ change_percent|money }} %)
+    {% else %}· Процент не рассчитывается при нулевых расходах за период сравнения.{% endif %}
+  </p>
+</section>
+{% endif %}
+{% if timeline_data %}
+<section class="panel">
+  <h2>Динамика расходов {{ 'по дням' if interval == 'day' else 'по месяцам' }}</h2>
+  <p class="muted">На графике показаны {{ 'дни' if interval == 'day' else 'месяцы' }} с расходами.</p>
+  <div class="chart"><canvas id="timeline" aria-label="Динамика расходов" role="img"></canvas></div>
+  <script id="timeline-data" type="application/json">{{ timeline_data|tojson }}</script>
+</section>
+{% endif %}
 {% endif %}
 {% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Уведомления{% endblock %}
+{% block content %}
+<h1>Уведомления</h1>
+{% for row in rows %}
+<article class="panel">
+  <h2>{{ 'Прочитано' if row.read_at else 'Новое уведомление' }}</h2>
+  <p>{{ row.message }}</p>
+  <div class="actions">
+    <time class="muted" datetime="{{ row.created_at.isoformat() }}">{{ row.created_at.strftime('%d.%m.%Y') }}</time>
+    {% if not row.read_at %}
+    <form method="post" action="/notifications/{{ row.id }}/read">
+      <button class="secondary">Отметить прочитанным</button>
+    </form>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<section class="panel"><p class="muted">Уведомлений пока нет.</p></section>
+{% endfor %}
+{% endblock %}
