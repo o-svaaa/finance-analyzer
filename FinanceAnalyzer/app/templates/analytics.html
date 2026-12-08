@@ -28,8 +28,7 @@
     </table></div>
   </div>
   <script id="expense-data" type="application/json">{{ chart_data|tojson }}</script>
-  <script src="/static/chart.umd.js" defer></script>
-  <script src="/static/analytics.js" defer></script>
+  {% for script in chart_scripts %}<script src="{{ script }}" defer></script>{% endfor %}
   {% else %}<p class="muted">За выбранный период расходов нет.</p>{% endif %}
 </section>
 {% if comparison_total is not none %}
@@ -46,7 +45,16 @@
 <section class="panel">
   <h2>Динамика расходов {{ 'по дням' if interval == 'day' else 'по месяцам' }}</h2>
   <p class="muted">На графике показаны {{ 'дни' if interval == 'day' else 'месяцы' }} с расходами.</p>
-  <div class="chart"><canvas id="timeline" aria-label="Динамика расходов" role="img"></canvas></div>
+  <div class="chart" id="timeline-chart" hidden><canvas id="timeline" aria-label="Динамика расходов" role="img"></canvas></div>
+  <details id="timeline-table" open>
+    <summary>Суммы {{ 'по дням' if interval == 'day' else 'по месяцам' }}</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Период</th><th class="amount">Расходы</th></tr></thead>
+      <tbody>{% for item in timeline %}<tr>
+        <td>{{ item.period.strftime(period_format) }}</td><td class="amount">{{ item.total|money }} ₽</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
   <script id="timeline-data" type="application/json">{{ timeline_data|tojson }}</script>
 </section>
 {% endif %}

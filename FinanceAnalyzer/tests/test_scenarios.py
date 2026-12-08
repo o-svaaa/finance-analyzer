@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import date, timedelta
 from decimal import Decimal
+from hashlib import sha256
 
 import pytest
 from fastapi.testclient import TestClient
@@ -166,6 +167,14 @@ def test_analytics_periods_and_chart_data(client):
         {"label": first.strftime("%d.%m.%Y"), "amount": 1250.0},
         {"label": last.strftime("%d.%m.%Y"), "amount": 250.0},
     ]
+    for name in ("chart.umd.js", "analytics.js"):
+        script = re.search(rf'src="(/static/{re.escape(name)}\?v=([a-f0-9]{{16}}))"', report.text)
+        assert script
+        asset = client.get(script.group(1))
+        assert asset.status_code == 200
+        assert sha256(asset.content).hexdigest()[:16] == script.group(2)
+    assert '<details id="timeline-table" open>' in report.text
+    assert f'<td>{first:%d.%m.%Y}</td><td class="amount">1 250,00 ₽</td>' in report.text
     assert client.get("/analytics", params={**dates, "compare_start": previous}).status_code == 422
     empty = previous - timedelta(days=1)
     report = client.get("/analytics", params={**dates, "compare_start": empty, "compare_end": empty})

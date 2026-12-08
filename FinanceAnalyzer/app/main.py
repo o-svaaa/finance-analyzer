@@ -3,6 +3,7 @@ import re
 import secrets
 from contextlib import asynccontextmanager
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 
 from fastapi import FastAPI, Form, HTTPException, Query, Request
@@ -28,6 +29,10 @@ app = FastAPI(title="Анализатор финансов", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "templates")
 templates.env.filters["money"] = lambda value: f"{value:,.2f}".replace(",", " ").replace(".", ",")
+chart_scripts = [
+    f"/static/{name}?v={sha256((ROOT / 'static' / name).read_bytes()).hexdigest()[:16]}"
+    for name in ("chart.umd.js", "analytics.js")
+]
 
 
 def page(request, template, status=200, **context):
@@ -439,5 +444,6 @@ def analytics(request: Request, start: str = "", end: str = "",
                 change_percent = change * 100 / comparison_total
         chart_data = [{"category": row["category"], "amount": float(row["total"])} for row in rows]
         return page(request, "analytics.html", user=user, **dates, rows=rows, total=total,
-                    chart_data=chart_data, timeline_data=timeline_data, interval=interval,
+                    chart_data=chart_data, chart_scripts=chart_scripts, timeline_data=timeline_data,
+                    timeline=timeline, period_format=period_format, interval=interval,
                     comparison_total=comparison_total, change=change, change_percent=change_percent)

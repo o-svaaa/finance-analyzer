@@ -26,7 +26,9 @@ new Chart(document.getElementById("expenses"), {
 const timelineCanvas = document.getElementById("timeline");
 if (timelineCanvas) {
   const timeline = JSON.parse(document.getElementById("timeline-data").textContent);
-  new Chart(timelineCanvas, {
+  const container = document.getElementById("timeline-chart");
+  container.hidden = false;
+  const chart = new Chart(timelineCanvas, {
     type: "bar",
     data: {
       labels: timeline.map(item => item.label),
@@ -38,4 +40,9 @@ if (timelineCanvas) {
       plugins: { legend: { display: false } }
     }
   });
+  if (chart.ctx) {
+    document.getElementById("timeline-table").open = false;
+  } else {
+    container.hidden = true;
+  }
 }
