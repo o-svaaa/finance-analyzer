@@ -1,4 +1,5 @@
 name: Tests
+run-name: Автоматические тесты проекта
 
 on:
   push:
